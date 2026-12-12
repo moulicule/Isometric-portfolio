@@ -33,6 +33,8 @@ function controller({ menus = false } = {}) {
         },
         setAttribute(name, value) { this.attributes[name] = value; },
         getAttribute(name) { return this.attributes[name]; },
+        showModal() { this.open = true; },
+        close() { this.open = false; },
         matches: () => false,
         addEventListener(name, listener) { this.listeners[name] = listener; },
         querySelector: selector => id === 'themeDropdown' && selector === '[aria-checked="true"]'
@@ -57,7 +59,11 @@ function controller({ menus = false } = {}) {
       set: (target, vars) => Object.assign(target.style, vars)
     },
     performance: { now: () => now }, requestAnimationFrame() {},
-    sound: { toggleAmbient() {}, playPop: () => sounds.push('pop'),
+    createSheepish: (dialog, onWake) => ({
+      start(options) { dialog.options = options; dialog.wake = onWake; },
+      stop() { dialog.stops = (dialog.stops || 0) + 1; }
+    }),
+    sound: { init() {}, toggleAmbient(on) { this.ambientPlaying = on; }, playPop: () => sounds.push('pop'),
       playWaterPour: () => sounds.push('water') },
     console: { warn: message => warnings.push(message) },
     window: { matchMedia: () => ({ matches: false, addEventListener() {} }),
@@ -816,6 +822,36 @@ test('cancelled pointers and lost capture end tracking without turning a pinch i
     c.handlePointerUp(pointer());
     assert.equal(activations.length, 1);
   }
+});
+
+test('Sheepish pauses room lofi, respects muted effects and restores the bed on wake', () => {
+  const { context, run, element, windowListeners } = controller();
+  const bed = element('hotspot-bed');
+  bed.getClientRects = () => [{}];
+  bed.closest = () => null;
+  const dialog = element('zenOverlay');
+  run('setupModalSectionMotion = () => {}; setupEventListeners();');
+  const sound = context.sound;
+  sound.ambientPlaying = sound.isMuted = true;
+  const spot = run("HOTSPOTS.find(spot => spot.id === 'bed')");
+  assert.equal(spot.label, 'Sheepish');
+  spot.action(bed);
+  assert.equal(dialog.open, true);
+  assert.equal(sound.ambientPlaying, false);
+  assert.deepEqual({ ...dialog.options }, { music: true, effects: false });
+  windowListeners.keydown({ key: 'l' });
+  assert.equal(run('state.lampOn'), true);
+  dialog.wake();
+  dialog.wake();
+  assert.equal(dialog.stops, 1);
+  assert.equal(dialog.open, false);
+  assert.equal(sound.ambientPlaying, true);
+  assert.equal(context.document.activeElement, bed);
+  sound.ambientPlaying = false;
+  spot.action(bed);
+  dialog.listeners.cancel({ preventDefault() {} });
+  assert.equal(dialog.open, false);
+  assert.equal(sound.ambientPlaying, false);
 });
 
 test('Zen holds night against manual changes, then resumes the cycle on exit', () => {

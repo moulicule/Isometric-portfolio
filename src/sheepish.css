@@ -1,0 +1,169 @@
+.sheepish {
+  position: relative;
+  width: min(calc(1040px + 24px), calc(84vw + 24px));
+  height: calc(90dvh + 24px);
+  max-width: 100%;
+  max-height: 100dvh;
+  margin: auto;
+  padding: max(12px, env(safe-area-inset-top)) max(12px, env(safe-area-inset-right))
+           max(12px, env(safe-area-inset-bottom)) max(12px, env(safe-area-inset-left));
+  border: 0;
+  background: transparent;
+  color: #fff6dc;
+  text-align: center;
+  overscroll-behavior: contain;
+}
+dialog.sheepish {
+  position: fixed;
+  inset: 0;
+}
+.sheepish::backdrop { background: rgb(44 33 60 / .5); }
+#app:has(.sheepish[open]) :is(.hotspot-container, .hover-tooltip, .top-nav-right, .side-nav, .bottom-dock) {
+  visibility: hidden;
+}
+@media (prefers-reduced-motion: no-preference) {
+  .sheepish[open], .sheepish[open]::backdrop { animation: sheep-arrive .35s ease-out; }
+}
+@keyframes sheep-arrive { from { opacity: 0; } }
+
+.sheep-card {
+  --gutter: clamp(12px, 2.2vw, 24px);
+  --caption: clamp(72px, 10dvh, 92px);
+  display: flex;
+  flex-direction: column;
+  height: 100%;
+  min-height: 270px;
+  overflow: hidden;
+  color: #452841;
+  background: var(--panel-bg);
+  border: 1px solid var(--panel-border);
+  border-radius: var(--radius-lg);
+  box-shadow: var(--surface-shadow);
+}
+.sheep-card header {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: var(--gutter) var(--gutter) 0;
+}
+.sheep-title { flex: 1; font-size: clamp(1.7rem, 4vw, 2.75rem); font-weight: 900; letter-spacing: -.025em; line-height: 1.2; }
+.sheepish button { font: inherit; cursor: pointer; touch-action: manipulation; }
+.sheep-card header .ui-icon { width: 22px; height: 22px; stroke-width: 2.5; }
+.sheep-card .audio-toggle .ui-icon { width: 20px; height: 20px; stroke-width: 2; }
+.sheep-card .audio-toggle[aria-pressed=true] { background: var(--support-surface); }
+.sheep-card #sheep-help[aria-pressed=true] { background: var(--accent-surface); }
+.sheepish #play {
+  -webkit-tap-highlight-color: transparent;
+  flex: 1;
+  min-height: 0;
+  display: flex;
+  flex-direction: column;
+  margin: 6px var(--gutter) 0;
+  border: none;
+  background: none;
+  color: inherit;
+  border-radius: 15px;
+}
+.sheepish #play:focus-visible { outline: 2px dashed #9477b2; outline-offset: -2px; }
+/* Fit the entire jump, including tall sheep, into the space between the controls. */
+.sheep-stage {
+  position: relative;
+  flex: 1;
+  width: 100%;
+  container-type: size;
+  display: grid;
+  place-items: center;
+}
+.sheepish canvas { display: block; width: min(100%, 183.45cqh); height: auto; }
+.sheep-sky { display: none; }
+@container (max-aspect-ratio: 5/4) {
+  .sheep-sky { display: block; position: absolute; top: 4%; width: 70%; height: 26%; }
+  .sheepish canvas { transform: translateY(14cqh); }
+}
+.sheepish :is(#score, #sheep-guide) {
+  display: flex;
+  flex: none;
+  width: 100%;
+  height: var(--caption);
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+}
+.sheepish #score {
+  font-size: clamp(1.5rem, 3vw, 2.1rem);
+  font-weight: 900;
+  font-variant-numeric: tabular-nums;
+}
+#sheep-guide { gap: 6px; font-size: clamp(.875rem, 1.6vw, 1.1rem); font-weight: 650; color: var(--text-muted); }
+#sheep-guide strong { font-size: clamp(1.1rem, 2.3vw, 1.55rem); font-weight: 900; color: #452841; }
+#sheep-guide kbd {
+  display: inline-block;
+  padding: 0 .65em;
+  margin: 0 .12em;
+  font: 850 .83em/1.5 var(--font-sans);
+  background: var(--accent-surface);
+  border: 1px solid var(--panel-border-accent);
+  border-radius: 9px;
+  box-shadow: 0 3px var(--panel-border-accent);
+}
+.sheepish #sheep-auto {
+  display: flex;
+  align-self: center;
+  align-items: center;
+  gap: 9px;
+  margin: 6px auto clamp(18px, 3.5dvh, 36px);
+  background: var(--surface-raised);
+  color: var(--text-main);
+  padding: 9px 16px;
+  min-height: 44px;
+  border-radius: var(--radius-sm);
+  font-size: .95rem;
+  font-weight: 800;
+  border: 1px solid var(--panel-border);
+  box-shadow: var(--card-shadow);
+}
+.sheepish #sheep-auto:hover { background: var(--accent-surface); }
+.sheepish #sheep-auto::after {
+  content: "";
+  width: 32px;
+  height: 18px;
+  border-radius: 12px;
+  background: radial-gradient(circle at 9px 50%, var(--surface-raised) 6px, transparent 7px) var(--text-muted);
+}
+.sheepish #sheep-auto[aria-pressed=true] { background: var(--support-surface); }
+.sheepish #sheep-auto[aria-pressed=true]::after {
+  background-color: var(--accent-ink);
+  background-position: 14px 0;
+}
+.sheepish #sheep-auto:focus-visible { outline: 2px solid var(--accent-ink); outline-offset: 2px; }
+
+@media (max-width: 840px), (max-height: 500px) {
+  .sheepish { width: 100%; height: calc(88dvh + 24px); }
+  .sheep-card { border-radius: 24px; }
+}
+@media (max-width: 380px) {
+  .sheep-card header { gap: 4px; padding-inline: 8px; }
+  .sheep-title { font-size: clamp(1.2rem, calc(20vw - 44px), 1.7rem); }
+}
+@media (max-height: 540px) {
+  .sheep-card { --caption: 48px; --gutter: 8px; }
+  .sheep-title, .sheepish #score { font-size: min(1.4rem, 6.25vw); }
+  .sheepish #sheep-auto { margin-block: 4px 14px; }
+  #sheep-guide { gap: 2px; font-size: .8rem; }
+  #sheep-guide strong { font-size: 1rem; }
+}
+@media (min-width: 560px) and (min-aspect-ratio: 17/10) and (max-height: 680px) {
+  /* On short screens, put the instructions or count beside the jump. */
+  .sheep-card {
+    display: grid;
+    grid-template-columns: 1fr 36%;
+    grid-template-rows: auto 1fr;
+  }
+  .sheep-card header { grid-column: 1 / -1; }
+  .sheepish #play { grid-area: 2 / 1 / 3 / -1; flex-direction: row; align-items: center; }
+  .sheep-stage { flex: none; width: 64%; height: 100%; }
+  .sheepish #score { grid-area: 2 / 2; align-self: center; margin-bottom: 64px; pointer-events: none; }
+  .sheepish #sheep-auto { grid-area: 2 / 2; margin-block: 80px 0; }
+  .sheepish #sheep-guide { width: 36%; height: auto; gap: 6px; padding: 0 8px 84px; text-wrap: balance; }
+  #sheep-guide strong { line-height: 1.7; }
+}

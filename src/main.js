@@ -4,6 +4,7 @@ import { CustomEase } from 'gsap/CustomEase';
 import { inject } from '@vercel/analytics';
 import { injectSpeedInsights } from '@vercel/speed-insights';
 import { setupCloudWake } from './cloud-wake.js';
+import { createSheepish } from './sheepish.js';
 import { sound } from './audio.js';
 import { PORTFOLIO_DATA } from './data.js';
 import { waitForSceneReady } from './scene-ready.js';
@@ -34,7 +35,8 @@ const plantHydration = document.getElementById('plantHydration');
 const plantHydrationSurface = document.getElementById('plantHydrationSurface');
 const plantHydrationFill = document.getElementById('plantHydrationFill');
 const zenOverlay = document.getElementById('zenOverlay');
-const zenClock = document.getElementById('zenClock');
+let sheepish = null;
+let resumeLofi = false;
 
 // Modals
 const projectsModal = document.getElementById('projectsModal');
@@ -58,7 +60,6 @@ const toggleLampBtn = document.getElementById('toggleLampBtn');
 const spinChairBtn = document.getElementById('spinChairBtn');
 const waterPlantBtn = document.getElementById('waterPlantBtn');
 const togglePinsBtn = document.getElementById('togglePinsBtn');
-const exitZenBtn = document.getElementById('exitZenBtn');
 const lightingSlider = document.getElementById('lightingSlider');
 const lightingThumb = document.getElementById('lightingThumb');
 const lightingThumbSurface = document.getElementById('lightingThumbSurface');
@@ -231,7 +232,7 @@ const HOTSPOTS = [
   { id: 'chair', name: 'Chair', label: 'Swivel Chair', icon: '🪑', objKey: 'chair', cameraPreset: 'desk', offsetY: 0, revealOffsetY: 45, action: () => spinChair() },
   { id: 'skills', name: 'Books', label: 'Skills', icon: '📚', objKey: 'books', offsetY: 0, revealOffsetY: 27, action: trigger => openModal('skills', trigger) },
   { id: 'plant', name: 'Plant', label: 'Water Plant', icon: '💧', objKey: 'plant', offsetY: 0, revealOffsetY: 50, action: () => waterPlant() },
-  { id: 'bed', name: 'Bed', label: 'Zen Mode', icon: '🛏️', objKey: 'bed', cameraPreset: 'bed', offsetY: 0, revealOffsetY: 25, action: () => toggleZenMode() },
+  { id: 'bed', name: 'Bed', label: 'Sheepish', icon: '🛏️', objKey: 'bed', cameraPreset: 'bed', offsetY: 0, revealOffsetY: 25, action: trigger => toggleZenMode(true, trigger) },
   { id: 'window', name: 'Window', label: 'Atmosphere & Sky', icon: '🌤️', objKey: 'window', pin: false, action: () => cycleTheme() },
   { id: 'about', name: 'Sticky Notes', label: 'About Me', icon: '👤', objKey: 'stickyNotes', cameraPreset: 'desk', offsetY: 0, action: trigger => openModal('about', trigger) }
 ];
@@ -935,11 +936,6 @@ function updateClockHands() {
   if (second === lastClockSecond) return;
   lastClockSecond = second;
   wallClock?.update(now);
-
-  // Update Zen Clock
-  if (zenClock) {
-    zenClock.textContent = now.toLocaleTimeString();
-  }
 }
 
 // Main Animation Loop
@@ -996,6 +992,7 @@ function animateLoop(now) {
 
   // Raw camera edits must still render between the slower atmosphere updates.
   if (cameraAnimating) splineApp?.requestRender();
+  if (state.zenMode) return;
   flushPointerHover();
   // Label reveals keep animating even when Spline has no new frame to render.
   updateHotspots(false);
@@ -1246,30 +1243,32 @@ function waterPlant() {
   return action;
 }
 
-// Zen / Relax Mode Toggle
-function toggleZenMode(enable = null) {
+// Keep room audio preferences independent from the game's two sound controls.
+function toggleZenMode(enable = null, trigger = null) {
   const nextMode = enable !== null ? enable : !state.zenMode;
   if (nextMode === state.zenMode) return;
   state.zenMode = nextMode;
-  if (state.zenMode) {
-    zenReturnFocus = document.activeElement;
-    sound.toggleAmbient(true);
-    lofiBtn.classList.add('active');
-    lofiBtn.setAttribute('aria-pressed', 'true');
-    zenOverlay.classList.add('active');
-    requestAnimationFrame(() => {
-      if (state.zenMode && !activeModal) exitZenBtn.focus({ preventScroll: true });
-    });
-    setTheme('night');
+  setTheme('night');
+  if (nextMode) {
+    zenReturnFocus = trigger || document.activeElement;
+    dockDropdowns.forEach(menu => setDockDropdownOpen(menu, false));
+    pendingHover = state.hoveredInteractive = null;
+    hoverTooltip.classList.remove('visible');
+    resumeLofi = sound.ambientPlaying;
+    if (resumeLofi) sound.toggleAmbient(false);
+    sound.init();
+    sheepish ??= createSheepish(zenOverlay, () => toggleZenMode(false), sound.ctx);
+    zenOverlay.showModal();
+    sheepish.start({ music: true, effects: !sound.isMuted });
   } else {
-    setTheme('night');
-    const shouldRestoreFocus = zenOverlay.contains(document.activeElement);
-    zenOverlay.classList.remove('active');
-    if (shouldRestoreFocus) {
-      const target = zenReturnFocus instanceof HTMLElement && zenReturnFocus.getClientRects().length && zenReturnFocus !== document.body
-        ? zenReturnFocus : document.getElementById('cameraToggleBtn');
-      target.focus({ preventScroll: true });
-    }
+    sheepish.stop();
+    zenOverlay.close();
+    if (resumeLofi) sound.toggleAmbient(true);
+    hotspotsDirty = true;
+    const target = zenReturnFocus && zenReturnFocus !== document.body
+      && zenReturnFocus.getClientRects().length && !zenReturnFocus.closest('[inert]')
+      ? zenReturnFocus : document.getElementById('cameraToggleBtn');
+    target.focus({ preventScroll: true });
     zenReturnFocus = null;
   }
 }
@@ -1320,7 +1319,7 @@ function handlePointerMove(e) {
 function flushPointerHover() {
   const e = pendingHover;
   pendingHover = null;
-  if (!e || activePointers.size || activeModal || document.hidden) return;
+  if (!e || activePointers.size || activeModal || state.zenMode || document.hidden) return;
   const targetSpot = getInteractiveAtPointer(e);
 
   if (targetSpot) {
@@ -1719,8 +1718,8 @@ function setupEventListeners() {
   muteBtn.addEventListener('click', () => {
     const isMuted = sound.toggleMute();
     muteBtn.querySelector('use').setAttribute('href', `/ui-icons.svg#${isMuted ? 'volume-x' : 'volume-2'}`);
-    muteBtn.classList.toggle('active', isMuted);
-    muteBtn.setAttribute('aria-pressed', String(isMuted));
+    muteBtn.classList.toggle('active', !isMuted);
+    muteBtn.setAttribute('aria-pressed', String(!isMuted));
   });
 
   lightingSlider.addEventListener('input', () => setTimeOfDay(Number(lightingSlider.value), { fade: true }));
@@ -1806,19 +1805,19 @@ function setupEventListeners() {
     sound.playPop();
   });
 
-  exitZenBtn.addEventListener('click', () => toggleZenMode(false));
-  zenOverlay.addEventListener('click', (e) => {
-    if (e.target === zenOverlay) toggleZenMode(false);
+  zenOverlay.addEventListener('cancel', event => {
+    event.preventDefault();
+    toggleZenMode(false);
   });
 
   // Keyboard Shortcuts
   window.addEventListener('keydown', (e) => {
     if (e.defaultPrevented || e.isComposing) return;
+    if (state.zenMode) return; // The dialog owns Tab, Escape and game input.
     const openDropdown = dockDropdowns.find(dropdown => dropdown.classList.contains('open'));
     if (e.key === 'Escape') {
       if (activeModal) closeAllModals();
       else if (openDropdown) setDockDropdownOpen(openDropdown, false, true);
-      else if (state.zenMode) toggleZenMode(false);
       return;
     }
     if (activeModal) {

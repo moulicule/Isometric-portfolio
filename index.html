@@ -22,6 +22,7 @@
   <meta name="twitter:image" content="https://mouliks.studio/images/social-preview.jpg">
   <meta name="twitter:image:alt" content="Moulik Nanda's design portfolio: a warm isometric 3D room with a desk, chair, plant and bed.">
   <link rel="stylesheet" href="./src/style.css">
+  <link rel="stylesheet" href="./src/sheepish.css">
   <link rel="preload" as="image" href="/projects/cap/assets/cover-thumb.webp" type="image/webp" fetchpriority="low">
   <link rel="preload" as="image" href="/images/moulik-nanda.webp" type="image/webp" fetchpriority="low">
   <link rel="preload" as="image" href="/projects/timescape/exhibition-thumb.webp" type="image/webp" fetchpriority="low">
@@ -123,7 +124,7 @@
         <svg class="ui-icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use class="toggle-icon-on" href="/ui-icons.svg#music"/><use class="toggle-icon-off" href="/ui-icons.svg#music-off"/></svg>
       </button>
       <!-- Sound Effects Mute Toggle -->
-      <button class="hud-btn" id="muteBtn" aria-pressed="false" title="Toggle Sound Effects" aria-label="Mute Sound Effects">
+      <button class="hud-btn active" id="muteBtn" aria-pressed="true" title="Toggle Sound Effects" aria-label="Sound Effects">
         <svg class="ui-icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="/ui-icons.svg#volume-2"/></svg>
       </button>
     </div>
@@ -204,15 +205,8 @@
       </div>
     </footer>
 
-    <!-- Zen / Relax Mode Overlay -->
-    <div class="zen-overlay" id="zenOverlay">
-      <div class="zen-title">Zen Mode</div>
-      <div class="zen-clock" id="zenClock">00:00:00</div>
-      <div style="font-size: 0.88rem; color: var(--text-muted); text-align: center;">
-        Ambient lofi soundscapes active, wind down and relax.
-      </div>
-      <button class="btn-primary" id="exitZenBtn" style="margin-top: 10px;">Wake Up</button>
-    </div>
+    <!-- The bed opens a native modal so only the game receives input. -->
+    <dialog class="sheepish" id="zenOverlay" aria-labelledby="game-title"></dialog>
 
     <!-- Modals -->
     <!-- 1. Projects Modal -->

@@ -12,8 +12,8 @@ An interactive, real-time 3D isometric room portfolio webpage powered by **Splin
 - **🪑 Swivel Chair**: Click the office chair to trigger a 360-degree spring-damped swivel animation with spatial sound.
 - **📚 Bookshelf**: Click the wall bookshelf to open the **Skills & Tech Stack** with categorized proficiencies.
 - **🌱 House Plant**: Water the plant to send droplets into its pot and watch its foliage perk up. Hydration starts at 50%, rises 25 points per watering, and drops 10 points per visible minute; hidden tabs pause thirst.
-- **🛏️ Cozy Bed**: Click the bed to enter **Zen Mode**—dimming room lights, launching soothing ambient lofi soundscapes, and displaying a live digital focus clock.
-- **🌤️ Skylight Window**: The room starts at **Cozy Night** and smoothly cycles through **Soft Daylight**, **Pastel Sunset**, and back to night every **10 minutes** once ready. Open Lighting to scrub a horizontal **Day → Sunset → Night** slider; the room and sky update immediately and the cycle continues from that position. Click the skylight or press `1`–`3` to fade into a phase over **1 second**. Zen mode holds night lighting; exiting resumes from night.
+- **🛏️ Sheepish** opens when you click the bed. The first sheep waits for you. Tap the illustration or press Space to jump as each sheep approaches the fence. The **?** button brings back the illustrated guide. Each landing adds one to the count. Misses get a playful retry. Tap a grazing sheep to bring it back. Turn on **Auto jump** for hands-free jumps. Tap the scene or switch it off to take over and keep the count.
+- **🌤️ Skylight Window**: The room starts at **Cozy Night** and smoothly cycles through **Soft Daylight**, **Pastel Sunset**, and back to night every **10 minutes** once ready. Open Lighting to scrub a horizontal **Day → Sunset → Night** slider; the room and sky update immediately and the cycle continues from that position. Click the skylight or press `1`–`3` to fade into a phase over **1 second**. Sheepish holds the room at night until you wake up.
 - **🎮 Gaming Controller**: The controller’s Creative Playground pin opens Timescape, a hand-tracked generative-art installation, alongside selected film, motion, and video editing work.
 - **⏰ Live Wall Clock**: The hour (`Cylinder 19`) and minute (`Cylinder 18`) hands on the 3D wall clock tick and rotate in real-time according to the user's system clock.
 - **👤 Sticky Notes**: Click the colorful sticky notes on the wall to open **About & Contact**, with direct email and LinkedIn links.
@@ -23,6 +23,7 @@ An interactive, real-time 3D isometric room portfolio webpage powered by **Splin
 ### 🎧 Procedural Web Audio Engine (100% Offline)
 - Synthesizes realistic mechanical switch clicks, hover pops, chair swooshes, and water chimes using the native **Web Audio API**.
 - Includes a toggleable **Cozy Lofi Harmonic Synth Pad** with zero external mp3 dependencies.
+- Sheepish pauses room lofi and has separate music box and effects controls. Closing the game with **×** or Escape restores the previous room audio settings.
 
 ### 📐 Camera & Perspectives
 - **Isometric (Default)**: Classic isometric architectural angle.
@@ -37,7 +38,7 @@ An interactive, real-time 3D isometric room portfolio webpage powered by **Splin
 - `1`: Switch to Day Mode
 - `2`: Switch to Sunset Mode
 - `3`: Switch to Night Mode
-- `ESC`: Close open modals / Exit Zen Mode
+- `ESC`: Close open modals or wake up from Sheepish
 
 ---
 

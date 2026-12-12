@@ -1,0 +1,26 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Sheepish · Preview</title>
+<link rel="stylesheet" href="/src/style.css">
+<link rel="stylesheet" href="/src/sheepish.css">
+<style>
+  body { overflow: auto; background: #51495e; color: #fff6dc; }
+  main { min-height: 100dvh; display: flex; align-items: center; justify-content: center; flex-direction: column; gap: 20px; }
+  .stars { position: fixed; inset: 0; pointer-events: none; }
+  .stars i { position:absolute; background:#ffebc3; width:3px; height:3px; border-radius:50%; opacity:.55 }
+  .stars i:nth-child(4n) { width:12px; height:14px; clip-path:polygon(50% 0,63% 37%,100% 50%,63% 63%,50% 100%,37% 63%,0 50%,37% 37%); }
+  #again { flex:none; position:relative; }
+</style>
+</head>
+<body>
+<div class="stars" aria-hidden="true"></div>
+<main>
+  <div class="sheepish" aria-labelledby="game-title" role="group"></div>
+  <button id="again" class="btn-primary" hidden>Play again</button>
+</main>
+<script type="module" src="/src/sheep-preview.js"></script>
+</body>
+</html>

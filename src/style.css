@@ -1337,46 +1337,8 @@ body, html {
   .profile-photo-frame { grid-column: 2; grid-row: 1 / 4; aspect-ratio: auto; min-height: 360px; }
 }
 
-/* Relax / Zen Mode Overlay UI */
-.zen-overlay {
-  position: absolute;
-  top: 50%;
-  left: 50%;
-  transform: translate(-50%, -50%);
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-  gap: 16px;
-  background: var(--panel-bg);
-  border: 1px solid var(--panel-border);
-  padding: 32px 48px;
-  border-radius: var(--radius-lg);
-  box-shadow: var(--surface-shadow);
-  z-index: 40;
-  opacity: 0;
-  visibility: hidden;
-  transition: opacity 0.4s ease, visibility 0s linear 0.4s;
-}
-.zen-overlay.active {
-  opacity: 1;
-  visibility: visible;
-  transition-delay: 0s;
-}
-.zen-title {
-  font-size: 1.5rem;
-  font-weight: 700;
-  letter-spacing: -0.02em;
-}
-.zen-clock {
-  font-size: 3rem;
-  font-weight: 800;
-  font-family: var(--font-mono);
-  color: var(--accent-ink);
-  font-variant-numeric: tabular-nums;
-}
-
 /* Inherited visibility must become immediate so newly opened controls can focus. */
-.modal-window *, .dropdown-item, #exitZenBtn {
+.modal-window *, .dropdown-item {
   transition-property: color, background-color, border-color, box-shadow, opacity, transform;
 }
 
@@ -1467,11 +1429,6 @@ body, html {
   .hotspot-ring::before {
     scale: 1.2;
     background-image: radial-gradient(circle, var(--hotspot-cream) 0 0.75px, transparent 1.25px 1.5px, var(--hotspot-cream) 2px 2.75px, transparent 3.25px);
-  }
-  .zen-overlay {
-    width: calc(100vw - 32px);
-    max-width: 580px;
-    padding: 24px;
   }
   .projects-grid, .skills-container {
     grid-template-columns: 1fr;

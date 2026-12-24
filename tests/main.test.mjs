@@ -824,7 +824,7 @@ test('cancelled pointers and lost capture end tracking without turning a pinch i
   }
 });
 
-test('Sheepish pauses room lofi, respects muted effects and restores the bed on wake', () => {
+test('Fall Asheep pauses room lofi, respects muted effects and restores the bed on wake', () => {
   const { context, run, element, windowListeners } = controller();
   const bed = element('hotspot-bed');
   bed.getClientRects = () => [{}];
@@ -834,7 +834,7 @@ test('Sheepish pauses room lofi, respects muted effects and restores the bed on 
   const sound = context.sound;
   sound.ambientPlaying = sound.isMuted = true;
   const spot = run("HOTSPOTS.find(spot => spot.id === 'bed')");
-  assert.equal(spot.label, 'Sheepish');
+  assert.equal(spot.label, 'Fall Asheep');
   spot.action(bed);
   assert.equal(dialog.open, true);
   assert.equal(sound.ambientPlaying, false);

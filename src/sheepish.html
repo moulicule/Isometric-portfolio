@@ -6,23 +6,18 @@
     <button id="effects" class="modal-close-btn audio-toggle" aria-pressed="false" aria-label="Sheep sound effects" title="Sheep sound effects">
       <svg class="ui-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 9h4l5-5v16l-5-5H3z M16 8q4 4 0 8 M19 5q7 7 0 14"/></svg>
     </button>
-    <h1 class="sheep-title" id="game-title">Sheepish</h1>
+    <h1 class="sheep-title" id="game-title">Fall Asheep</h1>
     <button id="sheep-help" class="modal-close-btn" aria-label="How to play" aria-pressed="false" title="How to play">
       <svg class="ui-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M6.8 8a5.2 5.2 0 1 1 8 4.4Q12 14 12 16M12 20v.1"/></svg>
     </button>
-    <button id="wake" class="modal-close-btn" aria-label="Close Sheepish" title="Close Sheepish">
+    <button id="wake" class="modal-close-btn" aria-label="Close Fall Asheep" title="Close Fall Asheep">
       <svg class="ui-icon" viewBox="0 0 24 24" aria-hidden="true"><use href="/ui-icons.svg#x"/></svg>
     </button>
   </header>
   <button id="play" autofocus aria-keyshortcuts="Space" aria-label="Help the sheep jump">
     <span class="sheep-stage" aria-hidden="true">
-      <svg class="sheep-sky" viewBox="0 0 240 116" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round">
-        <path d="M129 14C77 4 61 85 116 94Q150 100 165 68C118 82 99 34 129 14Z" fill="#f4dfa1"/>
-        <path d="M92 55q5 7 10 0m0 17q6 5 11-1M126 17Q98 42 126 64" stroke-width="2"/>
-        <path d="M53 61l3 9 10 3-10 4-3 10-3-10-10-3 10-4zM186 20l3 8 8 3-8 3-3 9-3-9-9-3 9-3z" fill="#d4c3ef" stroke-width="2.5"/>
-        <path d="M37 28v4m-2-2h4m170 45v5m-2-3h5m-74-37v4m-2-2h4" stroke-width="2"/>
-      </svg>
       <canvas width="1530" height="834"></canvas>
+      <canvas class="sheep-sky" width="960" height="464"></canvas>
     </span>
     <span id="sheep-guide" hidden>
       <strong>Tap or press <kbd>Space</kbd> to jump</strong>

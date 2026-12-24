@@ -232,7 +232,7 @@ const HOTSPOTS = [
   { id: 'chair', name: 'Chair', label: 'Swivel Chair', icon: '🪑', objKey: 'chair', cameraPreset: 'desk', offsetY: 0, revealOffsetY: 45, action: () => spinChair() },
   { id: 'skills', name: 'Books', label: 'Skills', icon: '📚', objKey: 'books', offsetY: 0, revealOffsetY: 27, action: trigger => openModal('skills', trigger) },
   { id: 'plant', name: 'Plant', label: 'Water Plant', icon: '💧', objKey: 'plant', offsetY: 0, revealOffsetY: 50, action: () => waterPlant() },
-  { id: 'bed', name: 'Bed', label: 'Sheepish', icon: '🛏️', objKey: 'bed', cameraPreset: 'bed', offsetY: 0, revealOffsetY: 25, action: trigger => toggleZenMode(true, trigger) },
+  { id: 'bed', name: 'Bed', label: 'Fall Asheep', icon: '🛏️', objKey: 'bed', cameraPreset: 'bed', offsetY: 0, revealOffsetY: 25, action: trigger => toggleZenMode(true, trigger) },
   { id: 'window', name: 'Window', label: 'Atmosphere & Sky', icon: '🌤️', objKey: 'window', pin: false, action: () => cycleTheme() },
   { id: 'about', name: 'Sticky Notes', label: 'About Me', icon: '👤', objKey: 'stickyNotes', cameraPreset: 'desk', offsetY: 0, action: trigger => openModal('about', trigger) }
 ];

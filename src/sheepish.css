@@ -46,6 +46,11 @@ dialog.sheepish {
   gap: 8px;
   padding: var(--gutter) var(--gutter) 0;
 }
+/* sheep-ink.js supplies the paper tooth, so type and drawing share one crayon. */
+.sheep-title, .sheepish #score {
+  -webkit-mask: var(--crayon-grain, none) 0 0 / 100px;
+  mask: var(--crayon-grain, none) 0 0 / 100px;
+}
 .sheep-title { flex: 1; font-size: clamp(1.7rem, 4vw, 2.75rem); font-weight: 900; letter-spacing: -.025em; line-height: 1.2; }
 .sheepish button { font: inherit; cursor: pointer; touch-action: manipulation; }
 .sheep-card header .ui-icon { width: 22px; height: 22px; stroke-width: 2.5; }
@@ -75,10 +80,10 @@ dialog.sheepish {
   place-items: center;
 }
 .sheepish canvas { display: block; width: min(100%, 183.45cqh); height: auto; }
-.sheep-sky { display: none; }
+.sheepish .sheep-sky { display: none; }
 @container (max-aspect-ratio: 5/4) {
-  .sheep-sky { display: block; position: absolute; top: 4%; width: 70%; height: 26%; }
   .sheepish canvas { transform: translateY(14cqh); }
+  .sheepish .sheep-sky { display: block; position: absolute; top: 4%; width: 70%; height: 26%; object-fit: contain; transform: none; }
 }
 .sheepish :is(#score, #sheep-guide) {
   display: flex;
@@ -141,9 +146,9 @@ dialog.sheepish {
   .sheepish { width: 100%; height: calc(88dvh + 24px); }
   .sheep-card { border-radius: 24px; }
 }
-@media (max-width: 380px) {
+@media (max-width: 440px) {
   .sheep-card header { gap: 4px; padding-inline: 8px; }
-  .sheep-title { font-size: clamp(1.2rem, calc(20vw - 44px), 1.7rem); }
+  .sheep-title { font-size: clamp(1.2rem, calc(18vw - 44px), 1.7rem); }
 }
 @media (max-height: 540px) {
   .sheep-card { --caption: 48px; --gutter: 8px; }
